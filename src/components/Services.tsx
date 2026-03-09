@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { motion, useInView, AnimatePresence } from 'framer-motion'
-import { Globe, Smartphone, Zap, BarChart3, Palette, ArrowUpRight, CheckCircle2, ChevronRight } from 'lucide-react'
+import { Globe, Smartphone, Zap, BarChart3, Palette, CheckCircle2, ChevronRight } from 'lucide-react'
 import { useBreakpoint } from '../hooks/useBreakpoint'
 import { scrollTo } from '../utils/scroll'
 
