@@ -25,16 +25,18 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // On ajoute le paramètre d'événement (e) pour intercepter les clics natifs
-  const handleNav = (e: React.MouseEvent | null, id: string) => {
-    if (e) e.preventDefault(); // Bloque le saut brutal du lien <a> natif
+  // handleNav accepte maintenant un événement optionnel proprement
+  const handleNav = (e: React.MouseEvent | undefined, id: string) => {
+    if (e) {
+        e.preventDefault();
+    }
     setOpen(false)
     
     setTimeout(() => {
       const element = document.getElementById(id)
       
       if (element) {
-        const yOffset = -90 // Offset pour ne pas que la navbar masque le titre
+        const yOffset = -90
         const y = element.getBoundingClientRect().top + window.scrollY + yOffset
         window.scrollTo({ top: y, behavior: 'smooth' })
       } else {
@@ -108,7 +110,7 @@ export default function Navbar() {
           </div>
         </a>
 
-        {/* DESKTOP NAV (Maintenant avec de vraies balises <a>) */}
+        {/* DESKTOP NAV */}
         {!isTablet && (
           <nav style={{ display: 'flex', gap: '4px' }}>
             {LINKS.map((link) => (
@@ -211,7 +213,7 @@ export default function Navbar() {
                   initial={{ opacity: 0, x: -40 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.08 + 0.15, ease: [0.16, 1, 0.3, 1] }}
-                  onClick={(e) => handleNav(null, link.id)}
+                  onClick={() => handleNav(undefined, link.id)} // Utilisation correcte de undefined au lieu de null
                   style={{
                     background: 'none',
                     border: 'none',
@@ -270,7 +272,6 @@ export default function Navbar() {
   )
 }
 
-/* ── COMPOSANT NAVLINK ROBUSTE (Utilise une balise <a> native) ── */
 function NavLink({ label, id, onPress }: { label: string; id: string; onPress: (e: React.MouseEvent) => void }) {
   const [hovered, setHovered] = useState(false)
   return (
@@ -281,7 +282,7 @@ function NavLink({ label, id, onPress }: { label: string; id: string; onPress: (
       onClick={onPress}
       style={{
         background: hovered ? 'rgba(255,255,255,0.05)' : 'transparent',
-        textDecoration: 'none', // Supprime le soulignement natif des liens
+        textDecoration: 'none',
         borderRadius: 'var(--radius-md)',
         fontFamily: 'var(--font-body)',
         fontSize: '0.82rem',
@@ -290,7 +291,7 @@ function NavLink({ label, id, onPress }: { label: string; id: string; onPress: (
         padding: '7px 14px',
         transition: 'all 0.2s ease',
         cursor: 'pointer',
-        display: 'inline-block' // Garantit que la zone cliquable correspond à la taille du texte
+        display: 'inline-block'
       }}
     >
       {label}
@@ -298,7 +299,6 @@ function NavLink({ label, id, onPress }: { label: string; id: string; onPress: (
   )
 }
 
-/* ── COMPOSANT TOGGLE LANGUE PREMIUM ── */
 function PremiumLanguageToggle({ language, toggleLanguage }: { language: string, toggleLanguage: () => void }) {
   return (
     <div
@@ -316,7 +316,6 @@ function PremiumLanguageToggle({ language, toggleLanguage }: { language: string,
         height: '32px',
       }}
     >
-      {/* Pill animée en arrière-plan */}
       <motion.div
         animate={{ x: language === 'fr' ? 0 : 34 }}
         transition={{ type: 'spring', stiffness: 500, damping: 30 }}
@@ -331,7 +330,6 @@ function PremiumLanguageToggle({ language, toggleLanguage }: { language: string,
         }}
       />
 
-      {/* Textes (FR / ES) */}
       <div style={{ flex: 1, textAlign: 'center', zIndex: 1, fontFamily: 'var(--font-body)', fontSize: '0.65rem', fontWeight: 700, color: language === 'fr' ? '#fff' : 'var(--text-muted)', transition: 'color 0.3s ease' }}>
         FR
       </div>

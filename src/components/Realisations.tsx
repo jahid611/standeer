@@ -4,7 +4,6 @@ import { ChevronLeft, ChevronRight, Star, Quote, ExternalLink } from 'lucide-rea
 import { useLanguage } from '../contexts/LanguageContext'
 import { useBreakpoint } from '../hooks/useBreakpoint'
 
-// Fonction utilitaire pour boucler le carrousel à l'infini
 const wrap = (min: number, max: number, v: number) => {
   const rangeSize = max - min;
   return ((((v - min) % rangeSize) + rangeSize) % rangeSize) + min;
@@ -37,7 +36,6 @@ export default function Realisations() {
     setPage([page + newDirection, newDirection])
   }
 
-  // 5 Projets : 1 Iframe (Koto) + 4 Images locales
   const PROJECTS = [
     {
       id: 1,
@@ -178,7 +176,8 @@ export default function Realisations() {
               drag="x"
               dragConstraints={{ left: 0, right: 0 }}
               dragElastic={1}
-              onDragEnd={(e, { offset, velocity }) => {
+              // Remplacement de e par _e
+              onDragEnd={(_e, { offset, velocity }) => {
                 const swipe = swipePower(offset.x, velocity.x);
                 if (swipe < -swipeConfidenceThreshold) { paginate(1); } 
                 else if (swipe > swipeConfidenceThreshold) { paginate(-1); }
