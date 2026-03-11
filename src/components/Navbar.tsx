@@ -25,18 +25,22 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const handleNav = (id: string) => {
+  // On ajoute le paramètre d'événement (e) pour intercepter les clics natifs
+  const handleNav = (e: React.MouseEvent | null, id: string) => {
+    if (e) e.preventDefault(); // Bloque le saut brutal du lien <a> natif
     setOpen(false)
     
-    // Le délai de 400ms permet au menu mobile de se fermer avant de scroller
     setTimeout(() => {
       const element = document.getElementById(id)
+      
       if (element) {
-        // Calcul de la position avec un offset de 80px pour compenser la navbar fixe
-        const y = element.getBoundingClientRect().top + window.scrollY - 80
+        const yOffset = -90 // Offset pour ne pas que la navbar masque le titre
+        const y = element.getBoundingClientRect().top + window.scrollY + yOffset
         window.scrollTo({ top: y, behavior: 'smooth' })
+      } else {
+        console.warn(`⚠️ Navigation échouée : Aucune balise HTML trouvée avec l'id="${id}"`)
       }
-    }, open ? 400 : 0)
+    }, open ? 350 : 0)
   }
 
   return (
@@ -104,11 +108,16 @@ export default function Navbar() {
           </div>
         </a>
 
-        {/* DESKTOP NAV */}
+        {/* DESKTOP NAV (Maintenant avec de vraies balises <a>) */}
         {!isTablet && (
           <nav style={{ display: 'flex', gap: '4px' }}>
             {LINKS.map((link) => (
-              <NavLink key={link.id} label={link.label} onPress={() => handleNav(link.id)} />
+              <NavLink 
+                key={link.id} 
+                id={link.id} 
+                label={link.label} 
+                onPress={(e) => handleNav(e, link.id)} 
+              />
             ))}
           </nav>
         )}
@@ -116,31 +125,12 @@ export default function Navbar() {
         {/* RIGHT */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
           
-          <button
-            onClick={toggleLanguage}
-            style={{
-              background: 'var(--dark-card)',
-              border: '1px solid var(--dark-border)',
-              borderRadius: 'var(--radius-md)',
-              color: 'var(--text-primary)',
-              fontFamily: 'var(--font-body)',
-              fontSize: '0.75rem',
-              fontWeight: 600,
-              padding: '8px 12px',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              transition: 'all 0.2s ease'
-            }}
-          >
-            {language === 'fr' ? 'ES' : 'FR'}
-          </button>
+          <PremiumLanguageToggle language={language} toggleLanguage={toggleLanguage} />
 
           {!isMobile && (
             <button
               className="btn-primary"
-              onClick={() => handleNav('contact')}
+              onClick={(e) => handleNav(e, 'contact')}
               style={{ fontSize: '0.78rem', padding: '9px 22px', cursor: 'pointer' }}
             >
               <span>{t('nav.start')}</span>
@@ -164,7 +154,7 @@ export default function Navbar() {
         </div>
       </motion.header>
 
-      {/* FULLSCREEN MENU */}
+      {/* FULLSCREEN MENU MOBILE */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -221,7 +211,7 @@ export default function Navbar() {
                   initial={{ opacity: 0, x: -40 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.08 + 0.15, ease: [0.16, 1, 0.3, 1] }}
-                  onClick={() => handleNav(link.id)}
+                  onClick={(e) => handleNav(null, link.id)}
                   style={{
                     background: 'none',
                     border: 'none',
@@ -267,7 +257,7 @@ export default function Navbar() {
               </span>
               <button
                 className="btn-primary"
-                onClick={() => handleNav('contact')}
+                onClick={(e) => handleNav(e, 'contact')}
                 style={{ fontSize: '0.78rem', padding: '9px 22px', cursor: 'pointer' }}
               >
                 <span>{t('nav.start')}</span>
@@ -280,16 +270,18 @@ export default function Navbar() {
   )
 }
 
-function NavLink({ label, onPress }: { label: string; onPress: () => void }) {
+/* ── COMPOSANT NAVLINK ROBUSTE (Utilise une balise <a> native) ── */
+function NavLink({ label, id, onPress }: { label: string; id: string; onPress: (e: React.MouseEvent) => void }) {
   const [hovered, setHovered] = useState(false)
   return (
-    <button
+    <a
+      href={`#${id}`}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onClick={onPress}
       style={{
         background: hovered ? 'rgba(255,255,255,0.05)' : 'transparent',
-        border: 'none',
+        textDecoration: 'none', // Supprime le soulignement natif des liens
         borderRadius: 'var(--radius-md)',
         fontFamily: 'var(--font-body)',
         fontSize: '0.82rem',
@@ -298,9 +290,54 @@ function NavLink({ label, onPress }: { label: string; onPress: () => void }) {
         padding: '7px 14px',
         transition: 'all 0.2s ease',
         cursor: 'pointer',
+        display: 'inline-block' // Garantit que la zone cliquable correspond à la taille du texte
       }}
     >
       {label}
-    </button>
+    </a>
+  )
+}
+
+/* ── COMPOSANT TOGGLE LANGUE PREMIUM ── */
+function PremiumLanguageToggle({ language, toggleLanguage }: { language: string, toggleLanguage: () => void }) {
+  return (
+    <div
+      onClick={toggleLanguage}
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        background: 'rgba(255,255,255,0.03)',
+        border: '1px solid rgba(255,255,255,0.08)',
+        borderRadius: '20px',
+        padding: '4px',
+        cursor: 'pointer',
+        position: 'relative',
+        width: '74px',
+        height: '32px',
+      }}
+    >
+      {/* Pill animée en arrière-plan */}
+      <motion.div
+        animate={{ x: language === 'fr' ? 0 : 34 }}
+        transition={{ type: 'spring', stiffness: 500, damping: 30 }}
+        style={{
+          position: 'absolute',
+          width: '30px',
+          height: '22px',
+          background: 'linear-gradient(135deg, var(--bordeaux) 0%, var(--bordeaux-glow) 100%)',
+          borderRadius: '16px',
+          boxShadow: '0 2px 10px rgba(107,26,42,0.4)',
+          zIndex: 0,
+        }}
+      />
+
+      {/* Textes (FR / ES) */}
+      <div style={{ flex: 1, textAlign: 'center', zIndex: 1, fontFamily: 'var(--font-body)', fontSize: '0.65rem', fontWeight: 700, color: language === 'fr' ? '#fff' : 'var(--text-muted)', transition: 'color 0.3s ease' }}>
+        FR
+      </div>
+      <div style={{ flex: 1, textAlign: 'center', zIndex: 1, fontFamily: 'var(--font-body)', fontSize: '0.65rem', fontWeight: 700, color: language === 'es' ? '#fff' : 'var(--text-muted)', transition: 'color 0.3s ease' }}>
+        ES
+      </div>
+    </div>
   )
 }

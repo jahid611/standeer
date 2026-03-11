@@ -1,21 +1,51 @@
 import { motion } from 'framer-motion'
 import { ArrowUpRight, Github, Linkedin, Twitter } from 'lucide-react'
 import { useLanguage } from '../contexts/LanguageContext'
+import { useBreakpoint } from '../hooks/useBreakpoint'
 
 export default function Footer() {
   const { t } = useLanguage()
+  const { isMobile, isTablet } = useBreakpoint()
 
-  const LINKS = {
-    [t('nav.services')]: [t('footer.links.services.1'), t('footer.links.services.2'), t('footer.links.services.3'), t('footer.links.services.4'), t('footer.links.services.5')],
-    [t('nav.agency')]: [t('footer.links.agency.1'), t('footer.links.agency.2'), t('footer.links.agency.3'), t('footer.links.agency.4'), t('footer.links.agency.5')],
-    Contact: ['hello@standeer.fr', '+33 1 23 45 67 89', 'Paris, France'],
+  // Structure 100% réaliste pour une One-Page
+  const FOOTER_COLUMNS = [
+    {
+      title: t('footer.col.nav'),
+      items: [
+        { label: t('nav.services'), href: '#services' },
+        { label: t('nav.projects'), href: '#realisations' },
+        { label: t('nav.agency'), href: '#agence' },
+        { label: t('nav.pricing'), href: '#tarifs' },
+      ]
+    },
+    {
+      title: t('footer.col.contact'),
+      items: [
+        { label: 'hello@standeer.fr', href: 'mailto:hello@standeer.fr' },
+        { label: '+33 1 23 45 67 89', href: 'tel:+33123456789' },
+        { label: 'Paris, France', href: '#' },
+      ]
+    }
+  ]
+
+  // Fonction de scroll fluide pour les liens d'ancrage internes
+  const handleScroll = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (href.startsWith('#') && href.length > 1) {
+      e.preventDefault()
+      const element = document.getElementById(href.substring(1))
+      if (element) {
+        const yOffset = -90
+        const y = element.getBoundingClientRect().top + window.scrollY + yOffset
+        window.scrollTo({ top: y, behavior: 'smooth' })
+      }
+    }
   }
 
   return (
     <footer style={{
       position: 'relative',
       borderTop: '1px solid var(--dark-border)',
-      padding: '80px 48px 40px',
+      padding: isMobile ? '60px 20px 30px' : '80px 48px 40px',
       overflow: 'hidden',
     }}>
       {/* BG GLOW */}
@@ -32,7 +62,8 @@ export default function Footer() {
         {/* TOP */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: '1.6fr 1fr 1fr 1fr',
+          // Ajustement de la grille pour combler l'espace après la suppression des fausses colonnes
+          gridTemplateColumns: isMobile ? '1fr' : isTablet ? '1fr 1fr' : '2fr 1fr 1fr',
           gap: '64px',
           marginBottom: '72px',
         }}>
@@ -111,9 +142,9 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* LINK COLUMNS */}
-          {Object.entries(LINKS).map(([category, items]) => (
-            <div key={category}>
+          {/* LINK COLUMNS (Navigation & Contact) */}
+          {FOOTER_COLUMNS.map((column) => (
+            <div key={column.title}>
               <h4 style={{
                 fontFamily: 'var(--font-body)',
                 fontSize: '0.72rem',
@@ -123,13 +154,14 @@ export default function Footer() {
                 textTransform: 'uppercase',
                 marginBottom: '20px',
               }}>
-                {category}
+                {column.title}
               </h4>
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '12px', padding: 0, margin: 0 }}>
-                {items.map((item) => (
-                  <li key={item}>
+                {column.items.map((item) => (
+                  <li key={item.label}>
                     <a
-                      href="#"
+                      href={item.href}
+                      onClick={(e) => handleScroll(e, item.href)}
                       style={{
                         fontFamily: 'var(--font-body)',
                         fontSize: '0.88rem',
@@ -141,7 +173,7 @@ export default function Footer() {
                       onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--text-primary)' }}
                       onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--text-secondary)' }}
                     >
-                      {item}
+                      {item.label}
                     </a>
                   </li>
                 ))}
@@ -189,6 +221,7 @@ export default function Footer() {
           </div>
           <button
             className="btn-primary"
+            onClick={(e) => handleScroll(e as any, '#contact')}
             style={{ padding: '14px 32px', fontSize: '0.88rem', flexShrink: 0, cursor: 'pointer' }}
           >
             <span>{t('footer.cta.btn')}</span>
@@ -204,7 +237,7 @@ export default function Footer() {
           paddingTop: '28px',
           borderTop: '1px solid var(--dark-border)',
           flexWrap: 'wrap',
-          gap: '12px',
+          gap: '16px',
         }}>
           <span style={{
             fontFamily: 'var(--font-body)',
@@ -213,7 +246,7 @@ export default function Footer() {
           }}>
             {t('footer.bottom.rights')}
           </span>
-          <div style={{ display: 'flex', gap: '24px' }}>
+          <div style={{ display: 'flex', gap: isMobile ? '12px' : '24px', flexWrap: 'wrap' }}>
             {[t('footer.bottom.links.1'), t('footer.bottom.links.2'), t('footer.bottom.links.3')].map((item) => (
               <a
                 key={item}
