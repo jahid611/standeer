@@ -1,33 +1,23 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { ArrowRight, Award, Clock, Users, Lightbulb } from 'lucide-react'
+import { Award, Clock, Users, Lightbulb } from 'lucide-react'
 import { useBreakpoint } from '../hooks/useBreakpoint'
-import { scrollTo } from '../utils/scroll'
+import { useLanguage } from '../contexts/LanguageContext'
 
-const VALUES = [
-  { icon: Lightbulb, title: 'Design First', desc: 'Chaque projet commence par une vision esthétique claire avant une ligne de code.' },
-  { icon: Clock, title: 'Délais tenus', desc: 'Nous livrons dans les temps, sans compromis sur la qualité.' },
-  { icon: Users, title: 'Collaboration', desc: "Vous êtes impliqués à chaque étape — le résultat vous appartient vraiment." },
-  { icon: Award, title: 'Excellence', desc: "Pas de template, pas de raccourci. Tout est conçu sur-mesure pour vous." },
-]
-
-const TEAM = [
-  { name: 'Alexandre M.', role: 'Directeur Créatif', initials: 'AM' },
-  { name: 'Sofia R.', role: 'Lead Developer', initials: 'SR' },
-  { name: 'Thomas L.', role: 'UX Designer', initials: 'TL' },
-]
-
-const STATS_GRID = [
-  { val: '120', label: 'Projets livrés', sub: 'en 8 ans' },
-  { val: '98%', label: 'Satisfaction', sub: 'client' },
-  { val: '48h', label: 'Délai de réponse', sub: 'garanti' },
-  { val: '3×', label: 'ROI moyen', sub: 'constaté' },
-]
-
-export default function About() {
+export default function Portfolio() {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-80px' })
   const { isMobile, isTablet } = useBreakpoint()
+  const { t } = useLanguage()
+
+  // Les valeurs sont placées ici pour bénéficier de la traduction en temps réel
+  const VALUES = [
+    { icon: Lightbulb, title: t('about.values.1.title'), desc: t('about.values.1.desc') },
+    { icon: Clock, title: t('about.values.2.title'), desc: t('about.values.2.desc') },
+    { icon: Users, title: t('about.values.3.title'), desc: t('about.values.3.desc') },
+    { icon: Award, title: t('about.values.4.title'), desc: t('about.values.4.desc') },
+  ]
+
   const pad = isMobile ? '80px 20px' : isTablet ? '100px 32px' : '140px 48px'
 
   return (
@@ -37,24 +27,10 @@ export default function About() {
 
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
 
-        {/* TOP ROW */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: isMobile || isTablet ? '1fr' : '1fr 1fr',
-          gap: isMobile ? '48px' : '80px',
-          marginBottom: isMobile ? '60px' : '100px',
-          alignItems: 'center',
-        }}>
-          
-
-          {/* RIGHT */}
-          
-        </div>
-
         {/* VALUES */}
         <div>
           <motion.div initial={{ opacity: 0, y: 16 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.5, delay: 0.3 }} style={{ marginBottom: '36px' }}>
-            <span className="section-tag">Nos valeurs</span>
+            <span className="section-tag">{t('about.values.tag')}</span>
           </motion.div>
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr 1fr' : isTablet ? 'repeat(2, 1fr)' : 'repeat(4, 1fr)', gap: '16px' }}>
             {VALUES.map((v, i) => {
