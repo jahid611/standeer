@@ -1,13 +1,16 @@
 import { motion } from 'framer-motion'
 import { ArrowUpRight, Github, Linkedin, Twitter } from 'lucide-react'
-
-const LINKS = {
-  Services: ['Site Vitrine', 'E-commerce', 'Application Web', 'UI/UX Design', 'Optimisation'],
-  Agence: ['Notre approche', 'L\'équipe', 'Réalisations', 'Blog', 'Mentions légales'],
-  Contact: ['hello@standeer.fr', '+33 1 23 45 67 89', 'Paris, France'],
-}
+import { useLanguage } from '../contexts/LanguageContext'
 
 export default function Footer() {
+  const { t } = useLanguage()
+
+  const LINKS = {
+    [t('nav.services')]: [t('footer.links.services.1'), t('footer.links.services.2'), t('footer.links.services.3'), t('footer.links.services.4'), t('footer.links.services.5')],
+    [t('nav.agency')]: [t('footer.links.agency.1'), t('footer.links.agency.2'), t('footer.links.agency.3'), t('footer.links.agency.4'), t('footer.links.agency.5')],
+    Contact: ['hello@standeer.fr', '+33 1 23 45 67 89', 'Paris, France'],
+  }
+
   return (
     <footer style={{
       position: 'relative',
@@ -55,7 +58,7 @@ export default function Footer() {
                 color: 'var(--text-muted)',
                 textTransform: 'uppercase',
               }}>
-                Agence Web
+                {t('nav.agency_web')}
               </span>
             </div>
 
@@ -66,7 +69,7 @@ export default function Footer() {
               maxWidth: '260px',
               marginBottom: '28px',
             }}>
-              Nous créons des expériences digitales premium qui convertissent et durent.
+              {t('footer.desc')}
             </p>
 
             {/* SOCIAL */}
@@ -175,20 +178,20 @@ export default function Footer() {
               color: 'var(--text-primary)',
               marginBottom: '8px',
             }}>
-              Prêt à lancer votre projet ?
+              {t('footer.cta.title')}
             </h3>
             <p style={{
               fontSize: '0.92rem',
               color: 'var(--text-secondary)',
             }}>
-              Premier audit offert · Réponse sous 48h · Sans engagement
+              {t('footer.cta.desc')}
             </p>
           </div>
           <button
             className="btn-primary"
-            style={{ padding: '14px 32px', fontSize: '0.88rem', flexShrink: 0 }}
+            style={{ padding: '14px 32px', fontSize: '0.88rem', flexShrink: 0, cursor: 'pointer' }}
           >
-            <span>Démarrer maintenant</span>
+            <span>{t('footer.cta.btn')}</span>
             <ArrowUpRight size={16} />
           </button>
         </motion.div>
@@ -208,10 +211,10 @@ export default function Footer() {
             fontSize: '0.78rem',
             color: 'var(--text-muted)',
           }}>
-            © 2025 Standeer. Tous droits réservés.
+            {t('footer.bottom.rights')}
           </span>
           <div style={{ display: 'flex', gap: '24px' }}>
-            {['Politique de confidentialité', 'CGU', 'Cookies'].map((item) => (
+            {[t('footer.bottom.links.1'), t('footer.bottom.links.2'), t('footer.bottom.links.3')].map((item) => (
               <a
                 key={item}
                 href="#"

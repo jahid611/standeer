@@ -1,14 +1,9 @@
 import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowRight, MousePointer2 } from 'lucide-react'
+import { useLanguage } from '../contexts/LanguageContext'
 import { useBreakpoint } from '../hooks/useBreakpoint'
 import { scrollTo } from '../utils/scroll'
-
-const STATS = [
-  { value: '120+', label: 'Projets livrés' },
-  { value: '98%',  label: 'Clients satisfaits' },
-  { value: '8 ans', label: "D'expertise" },
-]
 
 function hexAlpha(hex: string, a: number) {
   const r = parseInt(hex.slice(1, 3), 16)
@@ -17,7 +12,7 @@ function hexAlpha(hex: string, a: number) {
   return `rgba(${r},${g},${b},${a})`
 }
 
-/* ── COMPOSANT SERPENT (Inchangé, optimisé) ── */
+/* ── COMPOSANT SERPENT ── */
 function SnakeCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
@@ -62,7 +57,7 @@ function SnakeCanvas() {
 
         for (let i = 0; i <= SEG; i++) {
           const prog  = i / SEG
-          const x     = -w * 0.02 + prog * w * 1.04
+          const x     = -w * 0.02 + prog * w * 1.04
           const angle = prog * Math.PI * s.freq * 2 + t * s.speed * 6000 + s.offset
           const y = h * 0.5 + Math.sin(angle) * amp + Math.sin(angle * 0.38 + t * s.speed * 1600 + s.offset) * amp * 0.42 + Math.sin(angle * 0.16 + t * s.speed * 700) * amp * 0.18
           xs.push(x)
@@ -81,8 +76,8 @@ function SnakeCanvas() {
         }
         ctx.strokeStyle = grad
         ctx.lineWidth   = s.thick
-        ctx.lineCap     = 'round'
-        ctx.lineJoin    = 'round'
+        ctx.lineCap     = 'round'
+        ctx.lineJoin    = 'round'
         ctx.stroke()
 
         if (s.thick > 5) {
@@ -96,7 +91,7 @@ function SnakeCanvas() {
             i === 0 ? ctx.moveTo(xs[i], ys[i]) : ctx.lineTo(xs[i], ys[i])
           }
           ctx.strokeStyle = halo
-          ctx.lineWidth   = s.thick * 6
+          ctx.lineWidth   = s.thick * 6
           ctx.stroke()
         }
       })
@@ -116,10 +111,17 @@ function SnakeCanvas() {
 }
 
 /* ─────────────────────────────────────────────
-   HERO
+   HERO
 ───────────────────────────────────────────── */
 export default function Hero() {
   const { isMobile, isTablet } = useBreakpoint()
+  const { t } = useLanguage()
+
+  const STATS = [
+    { value: '120+', label: t('hero.stats.1.label') },
+    { value: '98%',  label: t('hero.stats.2.label') },
+    { value: t('hero.stats.3.val'), label: t('hero.stats.3.label') },
+  ]
 
   return (
     <section style={{
@@ -134,10 +136,9 @@ export default function Hero() {
         ? '120px 32px 80px'
         : '0 48px',
       overflow: 'hidden',
-      background: '#080808', // Fond sombre par défaut
+      background: '#080808',
     }}>
 
-      {/* ── FOND : SERPENTS & EFFETS (z-index: 0 à 1) ── */}
       <div style={{ position: 'absolute', inset: 0, zIndex: 0, willChange: 'transform' }}>
         <SnakeCanvas />
       </div>
@@ -157,7 +158,6 @@ export default function Hero() {
         <rect width="100%" height="100%" fill="url(#hg)" />
       </svg>
 
-      {/* Orbes CSS */}
       <motion.div
         animate={{ scale: [1, 1.12, 1], opacity: [0.12, 0.2, 0.12] }}
         transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
@@ -169,12 +169,11 @@ export default function Hero() {
         }}
       />
 
-      {/* ── CONTENU (z-index: 2) ── */}
       <div style={{
         position: 'relative',
         zIndex: 2,
         width: '100%',
-        maxWidth: '1400px', // Augmenté pour caser le mockup
+        maxWidth: '1400px',
         margin: '0 auto',
         display: 'flex',
         flexDirection: isMobile ? 'column' : 'row',
@@ -183,12 +182,10 @@ export default function Hero() {
         gap: isMobile ? '60px' : '40px',
       }}>
 
-        {/* ── GAUCHE : TEXTE & STATS ── */}
         <div style={{
           flex: isMobile ? 'none' : '0 1 700px',
           maxWidth: '100%',
         }}>
-          {/* Zone Texte */}
           <div style={{ maxWidth: '800px' }}>
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -196,7 +193,7 @@ export default function Hero() {
               transition={{ duration: 0.5, delay: 0.3 }}
               style={{ marginBottom: '28px' }}
             >
-              <span className="section-tag">Agence de création web · Paris</span>
+              <span className="section-tag">{t('hero.tag')}</span>
             </motion.div>
 
             <motion.h1
@@ -204,20 +201,20 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
               style={{
-                fontSize: 'clamp(2.8rem, 6.5vw, 6.2rem)', // Légèrement réduit pour Desktop avec mockup
+                fontSize: 'clamp(2.8rem, 6.5vw, 6.2rem)',
                 fontWeight: 800,
                 marginBottom: '24px',
                 letterSpacing: '-0.03em',
                 lineHeight: 1.05,
               }}
             >
-              <span className="gradient-text">Sites web</span>
+              <span className="gradient-text">{t('hero.title1')}</span>
               <br />
               <span style={{ color: 'rgba(240,234,234,0.5)', fontWeight: 300 }}>
-                qui convertissent
+                {t('hero.title2')}
               </span>
               <br />
-              <span>{'& marquent.'}</span>
+              <span>{t('hero.title3')}</span>
             </motion.h1>
 
             <motion.p
@@ -232,8 +229,7 @@ export default function Hero() {
                 marginBottom: '44px',
               }}
             >
-              Standeer conçoit des expériences digitales sur-mesure — design premium,
-              développement rapide, résultats mesurables.
+              {t('hero.desc')}
             </motion.p>
 
             <motion.div
@@ -243,16 +239,15 @@ export default function Hero() {
               style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}
             >
               <button className="btn-primary" onClick={() => scrollTo('realisations')}>
-                <span>Voir nos réalisations</span>
+                <span>{t('hero.btn_work')}</span>
                 <ArrowRight size={15} />
               </button>
               <button className="btn-outline" onClick={() => scrollTo('contact')}>
-                <span>Nous contacter</span>
+                <span>{t('hero.btn_contact')}</span>
               </button>
             </motion.div>
           </div>
 
-          {/* Zone Stats (intégrée à gauche) */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
@@ -301,21 +296,19 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* ── DROITE : MOCKUP MACBOOK (Caché sur mobile) ── */}
         {!isMobile && (
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1, delay: 1, ease: [0.16, 1, 0.3, 1] }}
             style={{
-              flex: isTablet ? '0 1 400px' : '0 1 650px', // S'adapte sur tablette
+              flex: isTablet ? '0 1 400px' : '0 1 650px',
               position: 'relative',
               display: 'flex',
               justifyContent: 'center',
               alignItems: 'center',
             }}
           >
-            {/* Image du Macbook (public/macbook.png) */}
             <img
               src="/macbook.png"
               alt="Macbook Pro Mockup"
@@ -325,26 +318,21 @@ export default function Hero() {
                 display: 'block',
                 position: 'relative',
                 zIndex: 1,
-                // Léger drop shadow pour détacher du fond
                 filter: 'drop-shadow(0 20px 50px rgba(0,0,0,0.5))',
               }}
             />
 
-            {/* Zone de l'écran (Contenu du site) */}
             <div style={{
               position: 'absolute',
-              // Coordonnées approximatives pour fitter dans l'écran du PNG
-              // À ajuster précisément selon votre image macbook.png
               top: '6.2%', 
               left: '12.4%',
               width: '75.2%',
               height: '76.8%',
               zIndex: 0,
               overflow: 'hidden',
-              background: '#111', // Fond de l'écran avant chargement
-              borderRadius: '2px', // Léger arrondi de l'écran
+              background: '#111',
+              borderRadius: '2px',
             }}>
-              {/* Contenu simulé du site web (remplaçable par une image ou iframe) */}
               <div style={{
                 width: '100%',
                 height: '100%',
@@ -355,14 +343,12 @@ export default function Hero() {
                 flexDirection: 'column',
                 gap: '10px'
               }}>
-                {/* Faux Header site */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
                   <div style={{ width: '40px', height: '10px', background: '#A0304A', borderRadius: '2px' }} />
                   <div style={{ display: 'flex', gap: '4px' }}>
                     {[1,2,3].map(i => <div key={i} style={{ width: '15px', height: '4px', background: '#333', borderRadius: '1px' }} />)}
                   </div>
                 </div>
-                {/* Faux Contenu site */}
                 <div style={{ width: '80%', height: '20px', background: 'white', opacity: 0.9, borderRadius: '2px' }} />
                 <div style={{ width: '100%', height: '8px', background: '#444', borderRadius: '1px' }} />
                 <div style={{ width: '60%', height: '8px', background: '#444', borderRadius: '1px' }} />
@@ -374,7 +360,6 @@ export default function Hero() {
 
       </div>
 
-      {/* ── SCROLL HINT ── */}
       {!isMobile && (
         <motion.div
           initial={{ opacity: 0 }}
@@ -400,7 +385,7 @@ export default function Hero() {
             textTransform: 'uppercase',
             writingMode: 'vertical-rl',
           }}>
-            Scroll
+            {t('hero.scroll')}
           </span>
         </motion.div>
       )}

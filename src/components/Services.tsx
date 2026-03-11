@@ -1,51 +1,53 @@
 import { useRef, useState } from 'react'
 import { motion, useInView, AnimatePresence } from 'framer-motion'
 import { Globe, Smartphone, Zap, BarChart3, Palette, CheckCircle2, ChevronRight } from 'lucide-react'
+import { useLanguage } from '../contexts/LanguageContext'
 import { useBreakpoint } from '../hooks/useBreakpoint'
 import { scrollTo } from '../utils/scroll'
-
-const SERVICES = [
-  {
-    icon: Globe, number: '01', title: 'Sites Vitrine Premium',
-    desc: "L'art de la première impression. Nous fusionnons esthétique haute couture et performance brute pour transformer votre présence en un outil de conversion redoutable.",
-    details: ['Expérience immersive', 'SEO sémantique avancé', 'Vitesse de chargement < 1s'],
-    tags: ['Next.js', 'Framer Motion', 'Copywriting'],
-    accent: 'rgba(107,26,42,0.2)'
-  },
-  {
-    icon: Smartphone, number: '02', title: 'Écosystèmes Web',
-    desc: "Au-delà du site, nous bâtissons des outils métier complexes. Des architectures robustes conçues pour gérer des flux de données massifs tout en restant fluides.",
-    details: ['Dashboards sur-mesure', 'Sécurité bancaire', 'Architecture scalable'],
-    tags: ['SaaS', 'TypeScript', 'Node.js'],
-    accent: 'rgba(30,58,138,0.1)'
-  },
-  {
-    icon: Zap, number: '03', title: 'Performance & Audit',
-    desc: "Le web ne pardonne pas la lenteur. Nous injectons de l'adrénaline dans votre code existant pour atteindre le score parfait de 100/100 sur Google Lighthouse.",
-    details: ['Optimisation Core Web Vitals', 'Nettoyage de dette technique', 'Mise en cache edge'],
-    tags: ['Performance', 'Scalability', 'Infrastructure'],
-    accent: 'rgba(234,179,8,0.08)'
-  },
-  {
-    icon: BarChart3, number: '04', title: 'E-commerce de Luxe',
-    desc: "Vendre est une science, rassurer est un art. Nous créons des parcours d'achat sans friction où chaque clic est une invitation à la découverte du produit.",
-    details: ['Headless Commerce', 'Multi-devises & Langues', 'Logistique intégrée'],
-    tags: ['Shopify Plus', 'Stripe', 'Conversion UX'],
-    accent: 'rgba(16,185,129,0.08)'
-  },
-  {
-    icon: Palette, number: '05', title: 'Direction Artistique',
-    desc: "Nous ne dessinons pas des boutons, nous créons des émotions. Un langage visuel unique qui impose votre marque comme une évidence dans votre secteur.",
-    details: ['Design System complet', 'Motion Design exclusif', 'Prototype haute fidélité'],
-    tags: ['Figma', 'Branding', 'Interaction'],
-    accent: 'rgba(139,92,246,0.1)'
-  },
-]
 
 export default function Services() {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-80px' })
   const { isMobile, isTablet } = useBreakpoint()
+  const { t } = useLanguage()
+
+  const SERVICES = [
+    {
+      icon: Globe, number: '01', title: t('services.1.title'),
+      desc: t('services.1.desc'),
+      details: [t('services.1.d1'), t('services.1.d2'), t('services.1.d3')],
+      tags: ['Next.js', 'Framer Motion', 'Copywriting'],
+      accent: 'rgba(107,26,42,0.2)'
+    },
+    {
+      icon: Smartphone, number: '02', title: t('services.2.title'),
+      desc: t('services.2.desc'),
+      details: [t('services.2.d1'), t('services.2.d2'), t('services.2.d3')],
+      tags: ['SaaS', 'TypeScript', 'Node.js'],
+      accent: 'rgba(30,58,138,0.1)'
+    },
+    {
+      icon: Zap, number: '03', title: t('services.3.title'),
+      desc: t('services.3.desc'),
+      details: [t('services.3.d1'), t('services.3.d2'), t('services.3.d3')],
+      tags: ['Performance', 'Scalability', 'Infrastructure'],
+      accent: 'rgba(234,179,8,0.08)'
+    },
+    {
+      icon: BarChart3, number: '04', title: t('services.4.title'),
+      desc: t('services.4.desc'),
+      details: [t('services.4.d1'), t('services.4.d2'), t('services.4.d3')],
+      tags: ['Shopify Plus', 'Stripe', 'Conversion UX'],
+      accent: 'rgba(16,185,129,0.08)'
+    },
+    {
+      icon: Palette, number: '05', title: t('services.5.title'),
+      desc: t('services.5.desc'),
+      details: [t('services.5.d1'), t('services.5.d2'), t('services.5.d3')],
+      tags: ['Figma', 'Branding', 'Interaction'],
+      accent: 'rgba(139,92,246,0.1)'
+    },
+  ]
 
   return (
     <section id="services" ref={ref} style={{ 
@@ -54,7 +56,6 @@ export default function Services() {
       background: 'var(--dark-bg)',
       zIndex: 1 
     }}>
-      {/* BACKGROUND ELEMENTS DE PROFONDEUR */}
       <div style={{
         position: 'absolute', top: '10%', right: '-5%',
         width: '500px', height: '500px',
@@ -63,8 +64,6 @@ export default function Services() {
       }} />
 
       <div style={{ maxWidth: '1300px', margin: '0 auto' }}>
-        
-        {/* HEADER AVEC TYPOGRAPHIE DENSE */}
         <div style={{ marginBottom: isMobile ? '60px' : '100px' }}>
           <motion.div
             initial={{ opacity: 0, x: -20 }} animate={inView ? { opacity: 1, x: 0 } : {}}
@@ -72,7 +71,7 @@ export default function Services() {
             style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px' }}
           >
             <div style={{ width: '40px', height: '1px', background: 'var(--bordeaux-glow)' }} />
-            <span className="section-tag" style={{ margin: 0 }}>Expertises & Solutions</span>
+            <span className="section-tag" style={{ margin: 0 }}>{t('services.tag')}</span>
           </motion.div>
 
           <div style={{ display: 'grid', gridTemplateColumns: isTablet ? '1fr' : '1.2fr 0.8fr', gap: '40px', alignItems: 'flex-end' }}>
@@ -81,8 +80,8 @@ export default function Services() {
               transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               style={{ fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', fontWeight: 900, letterSpacing: '-0.04em', lineHeight: 0.95, margin: 0 }}
             >
-              Propulser votre vision <br />
-              <span className="gradient-text" style={{ fontStyle: 'italic', fontWeight: 700 }}>au-delà des standards.</span>
+              {t('services.title1')} <br />
+              <span className="gradient-text" style={{ fontStyle: 'italic', fontWeight: 700 }}>{t('services.title2')}</span>
             </motion.h2>
             
             <motion.p
@@ -90,12 +89,11 @@ export default function Services() {
               transition={{ duration: 0.8, delay: 0.4 }}
               style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', lineHeight: 1.6, borderLeft: '1px solid var(--dark-border)', paddingLeft: '24px' }}
             >
-              Nous ne sommes pas de simples exécutants. Nous sommes vos partenaires architectes, transformant des concepts abstraits en infrastructures digitales dominantes.
+              {t('services.desc')}
             </motion.p>
           </div>
         </div>
 
-        {/* GRILLE DE SERVICES AVEC CARTES INTERACTIVES */}
         <div style={{
           display: 'grid',
           gridTemplateColumns: isMobile ? '1fr' : isTablet ? 'repeat(2, 1fr)' : 'repeat(3, 1fr)',
@@ -105,7 +103,6 @@ export default function Services() {
             <ServiceCard key={s.number} service={s} index={i} inView={inView} />
           ))}
 
-          {/* CTA CARD ENRICHIE */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }} animate={inView ? { opacity: 1, scale: 1 } : {}}
             transition={{ duration: 0.6, delay: 0.6 }}
@@ -120,17 +117,17 @@ export default function Services() {
           >
             <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '2px', background: 'linear-gradient(90deg, transparent, var(--bordeaux-glow), transparent)' }} />
             <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', fontWeight: 800, color: '#fff', marginBottom: '20px' }}>
-              Un besoin spécifique ?
+              {t('services.cta.title')}
             </h3>
             <p style={{ color: 'var(--text-secondary)', marginBottom: '32px', lineHeight: 1.6 }}>
-              Chaque défi est unique. Nous concevons des solutions hybrides qui ne rentrent dans aucune case.
+              {t('services.cta.desc')}
             </p>
             <button
               className="btn-primary"
               onClick={() => scrollTo('contact')}
               style={{ width: '100%', justifyContent: 'center', gap: '12px' }}
             >
-              <span>Démarrer la stratégie</span>
+              <span>{t('services.cta.btn')}</span>
               <ChevronRight size={18} />
             </button>
           </motion.div>
@@ -140,7 +137,7 @@ export default function Services() {
   )
 }
 
-function ServiceCard({ service, index, inView }: { service: typeof SERVICES[0]; index: number; inView: boolean }) {
+function ServiceCard({ service, index, inView }: { service: any; index: number; inView: boolean }) {
   const [isHovered, setIsHovered] = useState(false)
   const Icon = service.icon
 
@@ -161,7 +158,6 @@ function ServiceCard({ service, index, inView }: { service: typeof SERVICES[0]; 
         position: 'relative'
       }}
     >
-      {/* INDICE NUMÉRIQUE EN FILIGRANE */}
       <span style={{ 
         position: 'absolute', top: '20px', right: '30px', 
         fontFamily: 'var(--font-display)', fontSize: '4rem', fontWeight: 900, 
@@ -193,9 +189,8 @@ function ServiceCard({ service, index, inView }: { service: typeof SERVICES[0]; 
         {service.desc}
       </p>
 
-      {/* LISTE DE POINTS FORTS (DENSITÉ INFORMATIVE) */}
       <div style={{ marginBottom: '32px' }}>
-        {service.details.map((detail, idx) => (
+        {service.details.map((detail: string, idx: number) => (
           <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
             <CheckCircle2 size={14} color="var(--bordeaux-glow)" />
             <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 500 }}>{detail}</span>
@@ -203,9 +198,8 @@ function ServiceCard({ service, index, inView }: { service: typeof SERVICES[0]; 
         ))}
       </div>
 
-      {/* TAGS EN BAS */}
       <div style={{ marginTop: 'auto', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-        {service.tags.map((tag) => (
+        {service.tags.map((tag: string) => (
           <span key={tag} style={{ 
             fontSize: '0.65rem', fontWeight: 700, color: 'var(--text-primary)', 
             background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', 
@@ -216,7 +210,6 @@ function ServiceCard({ service, index, inView }: { service: typeof SERVICES[0]; 
         ))}
       </div>
 
-      {/* OVERLAY DE HOVER SUBTIL */}
       <AnimatePresence>
         {isHovered && (
           <motion.div

@@ -1,23 +1,21 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
-// Note : Assure-toi que ces imports existent bien dans ton projet
-// import { useBreakpoint } from '../hooks/useBreakpoint'
-// import { scrollTo } from '../utils/scroll'
-
-const LINKS = [
-  { label: 'Services',     id: 'services' },
-  { label: 'Réalisations',  id: 'realisations' },
-  { label: 'Agence',        id: 'agence' },
-  { label: 'Tarifs',        id: 'tarifs' },
-  { label: 'Contact',       id: 'contact' },
-]
+import { useLanguage } from '../contexts/LanguageContext'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const { t, language, toggleLanguage } = useLanguage()
   
-  // Simulation des hooks si non présents (à adapter selon ton projet)
+  const LINKS = [
+    { label: t('nav.services'), id: 'services' },
+    { label: t('nav.projects'), id: 'realisations' },
+    { label: t('nav.agency'), id: 'agence' },
+    { label: t('nav.pricing'), id: 'tarifs' },
+    { label: t('nav.contact'), id: 'contact' },
+  ]
+
   const isMobile = typeof window !== 'undefined' ? window.innerWidth < 768 : false
   const isTablet = typeof window !== 'undefined' ? window.innerWidth < 1024 : false
 
@@ -29,9 +27,16 @@ export default function Navbar() {
 
   const handleNav = (id: string) => {
     setOpen(false)
-    // Le timeout permet à l'animation de fermeture du menu mobile de se finir
-    // setTimeout(() => scrollTo(id), open ? 400 : 0)
-    console.log(`Scrolling to ${id}`)
+    
+    // Le délai de 400ms permet au menu mobile de se fermer avant de scroller
+    setTimeout(() => {
+      const element = document.getElementById(id)
+      if (element) {
+        // Calcul de la position avec un offset de 80px pour compenser la navbar fixe
+        const y = element.getBoundingClientRect().top + window.scrollY - 80
+        window.scrollTo({ top: y, behavior: 'smooth' })
+      }
+    }, open ? 400 : 0)
   }
 
   return (
@@ -93,7 +98,7 @@ export default function Navbar() {
                 color: 'var(--text-muted)',
                 textTransform: 'uppercase',
               }}>
-                Agence Web
+                {t('nav.agency_web')}
               </span>
             )}
           </div>
@@ -110,13 +115,35 @@ export default function Navbar() {
 
         {/* RIGHT */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          
+          <button
+            onClick={toggleLanguage}
+            style={{
+              background: 'var(--dark-card)',
+              border: '1px solid var(--dark-border)',
+              borderRadius: 'var(--radius-md)',
+              color: 'var(--text-primary)',
+              fontFamily: 'var(--font-body)',
+              fontSize: '0.75rem',
+              fontWeight: 600,
+              padding: '8px 12px',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px',
+              transition: 'all 0.2s ease'
+            }}
+          >
+            {language === 'fr' ? 'ES' : 'FR'}
+          </button>
+
           {!isMobile && (
             <button
               className="btn-primary"
               onClick={() => handleNav('contact')}
               style={{ fontSize: '0.78rem', padding: '9px 22px', cursor: 'pointer' }}
             >
-              <span>Démarrer un projet</span>
+              <span>{t('nav.start')}</span>
             </button>
           )}
           <button
@@ -154,7 +181,6 @@ export default function Navbar() {
               padding: isMobile ? '24px 20px' : '32px 48px',
             }}
           >
-            {/* HEADER MOBILE MENU */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span style={{
                 fontFamily: 'var(--font-display)',
@@ -182,7 +208,6 @@ export default function Navbar() {
               </button>
             </div>
 
-            {/* LINKS MOBILE */}
             <div style={{
               flex: 1,
               display: 'flex',
@@ -222,7 +247,6 @@ export default function Navbar() {
               ))}
             </div>
 
-            {/* FOOTER MOBILE MENU */}
             <div style={{
               borderTop: '1px solid var(--dark-border)',
               paddingTop: '24px',
@@ -239,14 +263,14 @@ export default function Navbar() {
                 letterSpacing: '0.18em',
                 textTransform: 'uppercase',
               }}>
-                © 2025 Standeer
+                © 2026 Standeer
               </span>
               <button
                 className="btn-primary"
                 onClick={() => handleNav('contact')}
                 style={{ fontSize: '0.78rem', padding: '9px 22px', cursor: 'pointer' }}
               >
-                <span>Démarrer un projet</span>
+                <span>{t('nav.start')}</span>
               </button>
             </div>
           </motion.div>

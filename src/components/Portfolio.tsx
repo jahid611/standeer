@@ -18,7 +18,7 @@ const TEAM = [
 ]
 
 const STATS_GRID = [
-  { val: '120+', label: 'Projets livrés', sub: 'en 8 ans' },
+  { val: '120', label: 'Projets livrés', sub: 'en 8 ans' },
   { val: '98%', label: 'Satisfaction', sub: 'client' },
   { val: '48h', label: 'Délai de réponse', sub: 'garanti' },
   { val: '3×', label: 'ROI moyen', sub: 'constaté' },
@@ -45,55 +45,10 @@ export default function About() {
           marginBottom: isMobile ? '60px' : '100px',
           alignItems: 'center',
         }}>
-          {/* LEFT */}
-          <div>
-            <motion.div initial={{ opacity: 0, y: 16 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.5 }} style={{ marginBottom: '20px' }}>
-              <span className="section-tag">L'agence</span>
-            </motion.div>
-            <motion.h2 initial={{ opacity: 0, y: 28 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }} style={{ fontSize: 'clamp(2rem, 4vw, 3.4rem)', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.1, marginBottom: '24px' }}>
-              On crée des sites web qui
-              <span className="gradient-text"> font la différence.</span>
-            </motion.h2>
-            <motion.p initial={{ opacity: 0, y: 16 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6, delay: 0.25 }} style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', lineHeight: 1.85, marginBottom: '16px' }}>
-              Fondée à Paris, Standeer est une agence digitale boutique qui refuse le travail en série. Chaque client bénéficie d'une attention totale et d'une solution pensée uniquement pour lui.
-            </motion.p>
-            <motion.p initial={{ opacity: 0, y: 16 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6, delay: 0.35 }} style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', lineHeight: 1.85, marginBottom: '36px' }}>
-              Nous combinons expertise technique et sensibilité design pour livrer des produits web qui non seulement séduisent visuellement, mais qui performent vraiment.
-            </motion.p>
-            <motion.div initial={{ opacity: 0, y: 16 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.5, delay: 0.45 }}>
-              <button className="btn-primary" onClick={() => scrollTo('contact')}>
-                <span>Démarrer un projet</span>
-                <ArrowRight size={15} />
-              </button>
-            </motion.div>
-          </div>
+          
 
           {/* RIGHT */}
-          <motion.div initial={{ opacity: 0, x: isTablet || isMobile ? 0 : 40, y: isMobile ? 20 : 0 }} animate={inView ? { opacity: 1, x: 0, y: 0 } : {}} transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            {/* STATS */}
-            <div className="card" style={{ padding: '32px', background: 'linear-gradient(135deg, var(--dark-card) 0%, rgba(107,26,42,0.08) 100%)', borderRadius: 'var(--radius-2xl)' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '28px' }}>
-                {STATS_GRID.map(s => (
-                  <div key={s.val}>
-                    <div style={{ fontFamily: 'var(--font-display)', fontSize: isMobile ? '1.8rem' : '2.2rem', fontWeight: 800, color: 'var(--text-primary)', letterSpacing: '-0.04em', lineHeight: 1 }}>{s.val}</div>
-                    <div style={{ fontFamily: 'var(--font-body)', fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '4px', fontWeight: 500 }}>{s.label}</div>
-                    <div style={{ fontFamily: 'var(--font-body)', fontSize: '0.68rem', color: 'var(--text-muted)', marginTop: '2px' }}>{s.sub}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* TEAM */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px' }}>
-              {TEAM.map((member, i) => (
-                <motion.div key={member.name} initial={{ opacity: 0, y: 20 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.5 + i * 0.1, ease: [0.16, 1, 0.3, 1] }} className="card" style={{ padding: '18px 14px', textAlign: 'center', borderRadius: 'var(--radius-xl)' }}>
-                  <div style={{ width: '44px', height: '44px', borderRadius: 'var(--radius-lg)', background: 'linear-gradient(135deg, var(--bordeaux) 0%, var(--bordeaux-glow) 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 10px', fontFamily: 'var(--font-display)', fontSize: '0.8rem', fontWeight: 800, color: '#fff' }}>{member.initials}</div>
-                  <div style={{ fontFamily: 'var(--font-display)', fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-primary)', letterSpacing: '-0.01em', marginBottom: '3px' }}>{member.name}</div>
-                  <div style={{ fontFamily: 'var(--font-body)', fontSize: '0.65rem', color: 'var(--text-muted)', fontWeight: 500 }}>{member.role}</div>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
+          
         </div>
 
         {/* VALUES */}
